@@ -61,6 +61,12 @@ Strong signals for Java Developer that this resume doesn't mention:
   java, j2ee, spring, java j2ee, jsp, hibernate, eclipse, maven
 ```
 
+## Verified synthetic smoke test
+
+Want to exercise the CLI without downloading or using any real résumés? Follow the [self-contained synthetic demo](examples/synthetic-demo.md), which generates 240 fictional practice records across the ten supported roles and runs the existing training and matching commands.
+
+In a local smoke test (scikit-learn 1.8.0), the matcher ranked the Python-focused fictional sample as Python Developer at 83.7% and returned Java-related missing terms including `spring`, `java`, and `hibernate`. These values are from an artificial training set built solely to test the program's path end to end. They are **not** a new benchmark or evidence of real hiring suitability.
+
 ## Limitations
 
 - It matches words, not meaning. A resume that says PostgreSQL still gets "sql" in its gap list.
