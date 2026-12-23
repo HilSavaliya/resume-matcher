@@ -1,11 +1,16 @@
 # Resume Matcher | NLP & Role Classification
 
-Reads a resume, scores how well it fits ten tech roles, and for a role you pick, lists the
-skills that resumes for that role usually mention and yours doesn't.
+[![Tests](https://github.com/HilSavaliya/resume-matcher/actions/workflows/tests.yml/badge.svg)](https://github.com/HilSavaliya/resume-matcher/actions/workflows/tests.yml)
+
+Reads resume text and estimates scores for ten technical role labels. For a selected
+role, it lists common terms missing from the input text. These are NLP model outputs,
+not hiring recommendations, applicant suitability scores, or calibrated probabilities.
 
 This AI-assisted learning project started from a job portal idea in a Design Engineering course. It focuses on evaluating role classification and identifying common skill keywords, rather than making hiring decisions.
 
-## Results
+**Verified end-to-end smoke test:** a self-contained generator creates 240 fictional records for a local training and matching demonstration. [Try the synthetic demo](examples/synthetic-demo.md). The historical real-corpus benchmark below was not independently rerun in that smoke test.
+
+## Historical results
 
 27,477 labelled resumes (after removing near-duplicates), 80/20 split, scored on the 5,496 held out.
 Each resume can have several roles; 57% have more than one.
@@ -15,6 +20,8 @@ Each resume can have several roles; 57% have more than one.
 | Job title appears anywhere in the resume | 0.775 | 0.815 | |
 | TF-IDF + logistic regression per role | **0.886** | **0.868** | **97.2%** |
 | Same model, every job title removed from the text | 0.818 | 0.790 | 90.9% |
+
+Top-role accuracy measures whether the highest-scored label is among the dataset's recorded labels. It does not measure hiring suitability or real-world hiring accuracy.
 
 The last row tests how much the model relies on job-title phrases. Resumes usually say their own title, so a model can
 look smart by just reading it. With every title phrase removed ("python developer",
@@ -44,8 +51,9 @@ work described, not only the title.
 pip install -r requirements.txt
 # data: unzip resumes_corpus.zip from github.com/florex/resume_corpus
 python -m src.evaluate --data resumes_corpus     # about 3 minutes, prints the table above
-python match.py my_resume.txt --target Java_Developer
-python -m pytest                                  # 5 tests
+python match.py private/my_resume.txt --target Java_Developer
+python -m pip install pytest                     # optional test dependency
+python -m pytest                                 # 5 tests
 ```
 
 Example output for a short Python developer resume, checked against Java Developer:
@@ -74,7 +82,11 @@ In a local smoke test (scikit-learn 1.8.0), the matcher ranked the Python-focuse
   resumes may use different words for the same work.
 - The skill-gap list shows what resumes for a role usually mention. It isn't advice to claim
   skills you don't have.
-- The resumes are real people's, collected for research. This repo never stores or shows any of them.
+- The source corpus includes real people's resumes collected for research. The repository
+  does not contain those records. Use the fictional demo unless you have the rights and a
+  legitimate purpose to use real resume data. Keep personal inputs and generated artifacts
+  in ignored local directories (`private/`, `models/`). Never publish model vocabularies or
+  outputs containing identifying information, and load only trusted joblib models.
 
 Data: Jiechieu & Tsopze, *Skills prediction based on multi-label resume classification using CNN
 with model predictions explanation*, Neural Computing and Applications (2020),
